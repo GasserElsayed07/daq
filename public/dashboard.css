@@ -1,0 +1,208 @@
+:root {
+  color: #1a1612;
+  background: #e7dcc8;
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 920px;
+  padding: 28px 20px 64px;
+}
+
+h1, h2, h3 { font-family: "Palatino Linotype", Palatino, serif; font-weight: 700; }
+
+h1 { font-size: 2.1rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+
+h2 {
+  font-size: 1.35rem;
+  margin: 0 0 8px;
+  border-top: 1px solid #1a1612;
+  padding-top: 18px;
+}
+
+h3 { margin: 0; font-size: 1.15rem; }
+
+p { margin: 0 0 10px; }
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: #1a1612;
+  color: #f6efe4;
+  border: 1px solid #1a1612;
+  border-radius: 2px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #1a1612;
+  outline-offset: 2px;
+}
+
+input, select {
+  background: #fffaf3;
+  border: 1px solid #1a1612;
+  border-radius: 2px;
+  padding: 6px 8px;
+}
+
+.phase {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lede, .hint { color: #4a433a; }
+
+.sheet-head { margin-bottom: 18px; }
+
+.stop-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #e7dcc8;
+  padding: 8px 0;
+}
+
+button, .motor {
+  scroll-margin-top: 72px;
+}
+
+.connect {
+  border: 1px solid #1a1612;
+  padding: 12px;
+  background: #f3eadc;
+}
+
+.connect-row, .status, .fields, .move-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.connect-row { margin-bottom: 10px; }
+
+.status p { margin: 0; min-width: 9rem; }
+
+#serial-state.is-open, #esp-state.is-ok { color: #0e6b45; font-weight: 650; }
+
+#esp-state.is-wait { color: #8a5a12; font-weight: 650; }
+
+.banner {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  background: #f6d6d0;
+  border: 1px solid #8f1d1d;
+  color: #6d1212;
+}
+
+.stop {
+  width: 100%;
+  margin-top: 8px;
+  background: #8f1d1d;
+  border-color: #8f1d1d;
+  color: #fff8f2;
+  font-size: 1.05rem;
+  padding: 12px;
+}
+
+.motor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.motor {
+  border: 1px solid #1a1612;
+  background: #f3eadc;
+  padding: 12px;
+}
+
+.motor .hint { margin: 2px 0 10px; }
+
+.fields label, .move-settings label, .connect-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.check { flex-direction: row; align-items: center; align-self: end; }
+
+.motor-speed, .motor-ms, #table-speed, #table-ms, #measured {
+  width: 6.5rem;
+}
+
+.move-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 640px;
+  margin: 12px 0;
+}
+
+.move { min-height: 52px; user-select: none; touch-action: none; }
+
+.move[data-move="frontLeft"] { grid-column: 1; grid-row: 1; }
+.move[data-move="forward"] { grid-column: 2; grid-row: 1; }
+.move[data-move="frontRight"] { grid-column: 3; grid-row: 1; }
+.move[data-move="ccw"] { grid-column: 1; grid-row: 2; }
+.move[data-move="cw"] { grid-column: 3; grid-row: 2; }
+.move[data-move="backLeft"] { grid-column: 1; grid-row: 3; }
+.move[data-move="back"] { grid-column: 2; grid-row: 3; }
+.move[data-move="backRight"] { grid-column: 3; grid-row: 3; }
+
+.move.is-active { background: #0e6b45; border-color: #0e6b45; }
+
+#measure-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+
+#measure-label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+
+.rates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+}
+
+.rates div { border-bottom: 1px solid #c9bba6; padding-bottom: 6px; }
+
+.rates dt { font-size: 0.8rem; color: #4a433a; }
+
+.rates dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+
+#log {
+  margin: 0;
+  padding-left: 1.2rem;
+  min-height: 2rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.86rem;
+}
+
+#log:empty::before {
+  content: "Connection events show up here.";
+  color: #4a433a;
+}
+
+@media (max-width: 720px) {
+  .motor-grid, .rates, .move-pad { grid-template-columns: 1fr; }
+  .move[data-move] { grid-column: auto; grid-row: auto; }
+}

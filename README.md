@@ -74,15 +74,16 @@ Then connect the motor battery.
 3. Put the table on the floor. Clear a straight path.
 4. Under Table moves, set a speed and a duration. A click runs for that duration. Holding a button runs until you release it.
    - **Forward** and **Back** run all four wheels the same way.
-   - **Rotate clockwise** runs the left wheels forward and the right wheels backward.
-   - **Rotate counterclockwise** does the opposite.
+   - **Rotate clockwise** leaves front left off. Back left goes forward, and both right wheels go backward.
+   - **Rotate counterclockwise** leaves front right off. Both left wheels go backward, and back right goes forward.
+   - **Move front right**, **Move front left**, **Move back left**, and **Move back right** each leave the opposite wheel off and drive the other three toward that corner.
 5. After a timed run that the board accepts, type the distance in centimeters or the angle in degrees and press **Save measurement**. The page stores the rate scaled to full speed:
 
    `full speed rate = measured / seconds × (100 / speed)`
 
    Example: 10 cm in 1 second at speed 50 is 20 cm/s at full speed. The file is `data/calibration.json`.
 
-There is no sideways move. These wheels cannot slide the table sideways. Turning is only left side versus right side.
+These wheels cannot slide the table sideways. A corner move is the three-wheel approximation of that diagonal.
 
 ## If something fails
 
@@ -100,10 +101,10 @@ One JSON line per command, 115200 baud.
 
 - `{"cmd":"ping"}` → `{"cmd":"pong"}`
 - `{"cmd":"motor","id":1,"speed":30,"ms":500,"invert":false}` jogs one wheel, then stops
-- `{"cmd":"drive","forward":40,"rotate":0,"ms":1000,"invert":[false,false,false,false]}`
+- `{"cmd":"drive","mode":"forward","speed":40,"ms":1000,"invert":[false,false,false,false]}`
 - `{"cmd":"stop"}`
 
-`forward` from -100 to 100 is straight ahead or back. `rotate` from -100 to 100 is the spin. Positive rotate makes the right side faster (counterclockwise from above). The mix is `left = forward - rotate` and `right = forward + rotate`, then each wheel's invert flag. A hold uses `"ms":0` and stops if no serial byte arrives for 400 ms.
+`mode` is `forward`, `back`, `cw`, `ccw`, `frontLeft`, `frontRight`, `backLeft`, or `backRight`. `speed` is 0 to 100. The older `forward` and `rotate` mix still works: `left = forward - rotate` and `right = forward + rotate`. Each wheel's invert flag is applied after the mix. A hold uses `"ms":0` and stops if no serial byte arrives for 400 ms.
 
 ## After phase 0
 

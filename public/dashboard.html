@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table calibration</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header class="sheet-head">
+    <p class="phase">Phase 0 · USB cable</p>
+    <h1>Table calibration</h1>
+    <p class="lede">The ESP32 is plugged into this laptop. This page talks to the Node server, and the server talks to the board over that cable.</p>
+  </header>
+
+  <div class="top">
+    <section class="connect" aria-label="Connection">
+      <div class="connect-row">
+        <label for="port">COM port</label>
+        <select id="port"></select>
+        <button type="button" id="refresh-ports">Refresh</button>
+        <button type="button" id="connect">Connect</button>
+        <button type="button" id="disconnect">Disconnect</button>
+      </div>
+      <div class="status" aria-live="polite">
+        <p id="serial-state">Cable closed</p>
+        <p id="esp-state">ESP silent</p>
+        <p id="ping-state">Ping —</p>
+        <button type="button" id="ping">Ping</button>
+      </div>
+      <p id="banner" class="banner" hidden></p>
+    </section>
+  </div>
+
+  <div class="stop-wrap">
+    <button type="button" id="stop-all" class="stop">Stop all motors</button>
+  </div>
+
+  <main>
+    <section>
+      <h2>Motor test</h2>
+      <p class="hint">Jog one wheel at a time, with the table lifted so the wheels can spin free. Positive speed should drive the table forward. If a wheel spins the other way, turn on Invert and run it again.</p>
+      <div class="motor-grid">
+        <article class="motor" data-motor="1">
+          <h3>Front left</h3>
+          <p class="hint">Driver 2 ENB, IN3, IN4</p>
+          <div class="fields">
+            <label>Speed <input class="motor-speed" type="number" min="-100" max="100" step="1" value="30"></label>
+            <label>ms <input class="motor-ms" type="number" min="100" max="15000" step="100" value="500"></label>
+            <label class="check"><input class="motor-invert" type="checkbox"> Invert</label>
+          </div>
+          <button type="button" class="run-motor">Run this motor</button>
+        </article>
+        <article class="motor" data-motor="2">
+          <h3>Front right</h3>
+          <p class="hint">Driver 2 ENA, IN1, IN2, reversed</p>
+          <div class="fields">
+            <label>Speed <input class="motor-speed" type="number" min="-100" max="100" step="1" value="30"></label>
+            <label>ms <input class="motor-ms" type="number" min="100" max="15000" step="100" value="500"></label>
+            <label class="check"><input class="motor-invert" type="checkbox"> Invert</label>
+          </div>
+          <button type="button" class="run-motor">Run this motor</button>
+        </article>
+        <article class="motor" data-motor="3">
+          <h3>Back left</h3>
+          <p class="hint">Driver 1 ENA, IN1, IN2</p>
+          <div class="fields">
+            <label>Speed <input class="motor-speed" type="number" min="-100" max="100" step="1" value="30"></label>
+            <label>ms <input class="motor-ms" type="number" min="100" max="15000" step="100" value="500"></label>
+            <label class="check"><input class="motor-invert" type="checkbox"> Invert</label>
+          </div>
+          <button type="button" class="run-motor">Run this motor</button>
+        </article>
+        <article class="motor" data-motor="4">
+          <h3>Back right</h3>
+          <p class="hint">Driver 1 ENB, IN3, IN4</p>
+          <div class="fields">
+            <label>Speed <input class="motor-speed" type="number" min="-100" max="100" step="1" value="30"></label>
+            <label>ms <input class="motor-ms" type="number" min="100" max="15000" step="100" value="500"></label>
+            <label class="check"><input class="motor-invert" type="checkbox"> Invert</label>
+          </div>
+          <button type="button" class="run-motor">Run this motor</button>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Table moves</h2>
+      <p class="hint">Wheels spin forward or backward only. Forward and back run all four. A turn or a corner move runs three wheels and leaves one off. A click runs for the duration below. Hold a button and it runs until you let go.</p>
+      <div class="move-settings">
+        <label>Speed <input id="table-speed" type="number" min="0" max="100" step="1" value="40"></label>
+        <label>Duration (ms) <input id="table-ms" type="number" min="0" max="15000" step="100" value="1000"></label>
+      </div>
+      <div class="move-pad">
+        <button type="button" class="move" data-move="frontLeft">Move front left</button>
+        <button type="button" class="move" data-move="forward">Forward</button>
+        <button type="button" class="move" data-move="frontRight">Move front right</button>
+        <button type="button" class="move" data-move="ccw">Rotate counterclockwise</button>
+        <button type="button" class="move" data-move="cw">Rotate clockwise</button>
+        <button type="button" class="move" data-move="backLeft">Move back left</button>
+        <button type="button" class="move" data-move="back">Back</button>
+        <button type="button" class="move" data-move="backRight">Move back right</button>
+      </div>
+      <p class="hint">Clockwise leaves front left off. Counterclockwise leaves front right off. Move front right leaves back left off, and the other corners do the same with the opposite wheel. Esc or Space stops every motor unless the cursor is in a field.</p>
+    </section>
+
+    <section>
+      <h2>Calibration record</h2>
+      <p id="last-run">Run a timed table move, measure it, then save the number here.</p>
+      <form id="measure-form">
+        <label id="measure-label" for="measured"><span id="measure-name">Distance (cm)</span></label>
+        <input id="measured" type="number" min="0" step="0.1" inputmode="decimal" required>
+        <p id="preview" class="hint"></p>
+        <button type="submit">Save measurement</button>
+      </form>
+      <dl class="rates">
+        <div><dt>Forward</dt><dd id="rate-forward">not measured</dd></div>
+        <div><dt>Back</dt><dd id="rate-back">not measured</dd></div>
+        <div><dt>Rotate clockwise</dt><dd id="rate-cw">not measured</dd></div>
+        <div><dt>Rotate counterclockwise</dt><dd id="rate-ccw">not measured</dd></div>
+        <div><dt>Move front left</dt><dd id="rate-frontLeft">not measured</dd></div>
+        <div><dt>Move front right</dt><dd id="rate-frontRight">not measured</dd></div>
+        <div><dt>Move back left</dt><dd id="rate-backLeft">not measured</dd></div>
+        <div><dt>Move back right</dt><dd id="rate-backRight">not measured</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Link log</h2>
+      <ol id="log"></ol>
+    </section>
+  </main>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>
